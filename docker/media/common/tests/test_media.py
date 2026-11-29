@@ -28,3 +28,16 @@ def test_with_language_adds_a_found_language_only(tmp_path):
     assert media.with_language(str(bulgarian), ".srt") == ".bg.srt"
     assert media.with_language(str(english), ".srt") == ".srt"
     assert media.with_language(str(english), ".en.forced.srt") == ".en.forced.srt"
+
+
+def test_is_sample_needs_a_sample_name_and_a_small_size(tmp_path):
+    for name in ("sample.mkv", "Movie.2019-sample.mkv", "movie.2019.sample.mp4", "Sample-Movie.avi"):
+        (tmp_path / name).write_bytes(b"x")
+        assert media.is_sample(str(tmp_path / name)), name
+    for name in ("Movie.2019.mkv", "Samples.mkv", "sample.srt"):
+        (tmp_path / name).write_bytes(b"x")
+        assert not media.is_sample(str(tmp_path / name)), name
+    big = tmp_path / "The Sample.mkv"
+    with open(big, "wb") as f:
+        f.truncate(media.SAMPLE_MAX + 1)
+    assert not media.is_sample(str(big))

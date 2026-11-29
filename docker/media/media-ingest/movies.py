@@ -8,7 +8,7 @@ import time
 
 from boxsets import wake as boxsets_wake
 from common.jellyfin import jellyfin
-from common.media import ORGANIZED, SETTLE_AFTER, SUBTITLE, VIDEO_EXTS, Conflict, with_language
+from common.media import ORGANIZED, SETTLE_AFTER, SUBTITLE, VIDEO_EXTS, Conflict, is_sample, with_language
 from common.tmdb import NotFound
 from metadata import as_item, clear_leftovers, identify, untitled, write_movie
 from names import bg_sort, doubt, foreign_rest, generic_name, id_tag, is_xml, locked, owner, padded, target_name
@@ -39,6 +39,8 @@ def plan(folder, stem, target, own):
         if ext.lower() in VIDEO_EXTS:
             if base == stem:
                 renames.append((name, target + ext))
+            elif (own or owner(name, [stem])) and is_sample(path):
+                deletions.append(name)
             continue
         mine = owner(name, videos) == stem
         if not (own or mine):
@@ -176,7 +178,8 @@ def check(item, library, location, admin):
     if len(parts) > 2:
         record(item, library["Name"], name, "review", "видеото е в подпапка: подреди го на ръка", target)
         return float("inf")
-    if len(parts) == 2 and sum(os.path.splitext(n)[1].lower() in VIDEO_EXTS for n in os.listdir(folder)) > 1:
+    others = [n for n in os.listdir(folder) if n != parts[-1] and os.path.splitext(n)[1].lower() in VIDEO_EXTS]
+    if len(parts) == 2 and any(not is_sample(os.path.join(folder, n)) for n in others):
         record(item, library["Name"], name, "review", "в папката има няколко видеа: подреди ги на ръка", target)
         return float("inf")
     reason = doubt(item, names)

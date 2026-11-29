@@ -18,10 +18,19 @@ LANGUAGES = {
 # A file is left alone this long after its last change: ctime rather than mtime, as copy tools restore the source's
 # mtime but every write moves ctime
 SETTLE_AFTER = 120
+SAMPLE = re.compile(r"(?:.*[._ -])?sample(?:[._ -].*)?", re.I)
+# A video named like a sample is one only when it's this small, so a movie called "The Sample" stays a movie
+SAMPLE_MAX = 300 * 1024 * 1024
 
 
 class Conflict(Exception):
     pass
+
+
+def is_sample(path):
+    """Whether a video is a release's sample ("sample.mkv", "Movie.2019-sample.mkv") rather than the movie."""
+    name, ext = os.path.splitext(os.path.basename(path))
+    return ext.lower() in VIDEO_EXTS and bool(SAMPLE.fullmatch(name)) and os.path.getsize(path) <= SAMPLE_MAX
 
 
 def bulgarian_text(text):

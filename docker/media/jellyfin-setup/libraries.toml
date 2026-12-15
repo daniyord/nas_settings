@@ -39,7 +39,7 @@ disabled = ["RefreshPeople", "TmdbRefreshUpcomingEpisodes"]
 # Which libraries each user sees ("all": every one, as an administrator); users are made by hand
 [users]
 adult = ["Порно - сцени", "Еротика", "Порно"]
-home = ["Collections", "Документални филми", "Филми", "Филми - български", "Филми - детски", "Филми - руски", "Сериали", "Сериали - български", "Сериали - детски", "Сериали - руски"]
+home = ["Collections", "Документални (стари)", "Документални филми", "Документални поредици", "Архив", "Филми", "Филми - български", "Филми - детски", "Филми - руски", "Сериали", "Сериали - български", "Сериали - детски", "Сериали - руски"]
 root = "all"
 
 # The same in every library
@@ -190,10 +190,116 @@ ImageOptions = []
 SimilarItemProviders = ["Local Genre/Tag"]
 SimilarItemProviderOrder = []
 
+# Emptied into the three libraries below, title by title (PLAN_jellyfin_library.md), then removed by hand; renamed
+# from „Документални филми“ by hand too (setup.py doesn't rename)
 [[library]]
-name = "Документални филми"
+name = "Документални (стари)"
 type = "homevideos"
 paths = ["/movies1/Documentary", "/movies2/Documentary"]
+[library.options]
+EnableAutomaticSeriesGrouping = false
+EnableInternetProviders = false
+EnableLUFSScan = true
+EnablePhotos = true
+EnableRealtimeMonitor = true
+LocalMetadataReaderOrder = ["Nfo"]
+MetadataCountryCode = ""
+MetadataSavers = []
+PreferredMetadataLanguage = ""
+SaveLocalMetadata = false
+SkipSubtitlesIfAudioTrackMatches = false
+SubtitleDownloadLanguages = []
+[[library.options.TypeOptions]]
+Type = "Video"
+MetadataFetchers = []
+MetadataFetcherOrder = []
+ImageFetchers = ["Embedded Image Extractor", "Screen Grabber"]
+ImageFetcherOrder = ["Embedded Image Extractor", "Screen Grabber"]
+ImageOptions = []
+SimilarItemProviders = []
+SimilarItemProviderOrder = []
+
+[[library]]
+name = "Документални филми"
+type = "movies"
+paths = ["/movies1/Films_Documentary", "/movies2/Films_Documentary", "/movies3/Films_Documentary"]
+[library.options]
+EnableAutomaticSeriesGrouping = false
+EnableInternetProviders = false
+EnableLUFSScan = true
+EnablePhotos = true
+EnableRealtimeMonitor = true
+LocalMetadataReaderOrder = ["Nfo"]
+MetadataCountryCode = "BG"
+MetadataSavers = []
+PreferredMetadataLanguage = "bg"
+SaveLocalMetadata = false
+SkipSubtitlesIfAudioTrackMatches = false
+SubtitleDownloadLanguages = []
+# Offline from the start: only the NFO and images in the folders, and frames of the video when a folder has no poster
+[[library.options.TypeOptions]]
+Type = "Movie"
+MetadataFetchers = []
+MetadataFetcherOrder = ["TheMovieDb", "The Open Movie Database"]
+ImageFetchers = ["Embedded Image Extractor", "Screen Grabber"]
+ImageFetcherOrder = ["TheMovieDb", "The Open Movie Database", "Embedded Image Extractor", "Screen Grabber"]
+ImageOptions = []
+SimilarItemProviders = ["Local Genre/Tag"]
+SimilarItemProviderOrder = []
+
+[[library]]
+name = "Документални поредици"
+type = "tvshows"
+paths = ["/movies1/Serials_Documentary", "/movies2/Serials_Documentary", "/movies3/Serials_Documentary"]
+[library.options]
+EnableAutomaticSeriesGrouping = false
+EnableInternetProviders = false
+EnableLUFSScan = true
+EnablePhotos = true
+EnableRealtimeMonitor = true
+LocalMetadataReaderOrder = ["Nfo"]
+MetadataCountryCode = "BG"
+MetadataSavers = []
+PreferredMetadataLanguage = "bg"
+SaveLocalMetadata = false
+SkipSubtitlesIfAudioTrackMatches = false
+SubtitleDownloadLanguages = []
+# Offline from the start: only the NFO and images in the folders, and frames of the video for an episode without a
+# thumb
+[[library.options.TypeOptions]]
+Type = "Series"
+MetadataFetchers = []
+MetadataFetcherOrder = ["TheMovieDb", "The Open Movie Database"]
+ImageFetchers = []
+ImageFetcherOrder = ["TheMovieDb"]
+ImageOptions = []
+SimilarItemProviders = ["Local Genre/Tag"]
+SimilarItemProviderOrder = []
+[[library.options.TypeOptions]]
+Type = "Season"
+MetadataFetchers = []
+MetadataFetcherOrder = ["TheMovieDb"]
+ImageFetchers = []
+ImageFetcherOrder = ["TheMovieDb"]
+ImageOptions = []
+SimilarItemProviders = []
+SimilarItemProviderOrder = []
+[[library.options.TypeOptions]]
+Type = "Episode"
+MetadataFetchers = []
+MetadataFetcherOrder = ["TheMovieDb", "The Open Movie Database"]
+ImageFetchers = ["Embedded Image Extractor", "Screen Grabber"]
+ImageFetcherOrder = ["TheMovieDb", "The Open Movie Database", "Embedded Image Extractor", "Screen Grabber"]
+ImageOptions = []
+SimilarItemProviders = []
+SimilarItemProviderOrder = []
+
+# Videos that are no title on IMDb/TMDB (old football matches, workouts, YouTube lessons): a folder per event or
+# series, an NFO per video written by hand
+[[library]]
+name = "Архив"
+type = "homevideos"
+paths = ["/movies1/Archive", "/movies2/Archive", "/movies3/Archive"]
 [library.options]
 EnableAutomaticSeriesGrouping = false
 EnableInternetProviders = false

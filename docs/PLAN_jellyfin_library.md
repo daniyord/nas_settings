@@ -15,7 +15,10 @@ Jellyfin (`/shared/nas_settings/docker`, `http://192.168.0.148:8096`) чете �
 | `Movies*/Films`                                                          | Филми                                                                 | movies              |
 | `Movies*/Films_Kids`                                                     | Филми - детски                                                  | movies              |
 | `Movies*/Films_BG`, `Films_Russian`                                    | Филми - български / руски                               | movies              |
-| `Movies*/Documentary`                                                    | Документални филми                                        | homevideos          |
+| `Movies*/Films_Documentary`                                              | Документални филми                                        | movies              |
+| `Movies*/Serials_Documentary`                                            | Документални поредици                                     | tvshows             |
+| `Movies*/Archive`                                                        | Архив (мачове, уроци… без IMDb/TMDB)                      | homevideos          |
+| `Movies*/Documentary`                                                    | Документални (стари) — изпразва се                        | homevideos          |
 | `Movies*/Serials`, `Serials_Kids`, `Serials_BG`, `Serials_Russian` | Сериали / детски / български / руски            | tvshows             |
 | `MoviesAdult/Erotic`                                                     | Еротика                                                             | movies              |
 | `MoviesAdult*/Porn`, `PornScenes`                                      | Порно / Порно - сцени (само за `adult` и `root`) | movies / homevideos |

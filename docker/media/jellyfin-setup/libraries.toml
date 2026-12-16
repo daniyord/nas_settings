@@ -195,7 +195,7 @@ SimilarItemProviderOrder = []
 [[library]]
 name = "Документални (стари)"
 type = "homevideos"
-paths = ["/movies1/Documentary", "/movies2/Documentary"]
+paths = ["/movies1/Documentary"]
 [library.options]
 EnableAutomaticSeriesGrouping = false
 EnableInternetProviders = false

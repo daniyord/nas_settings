@@ -181,3 +181,30 @@ Serials_Kids/
 - [ ] `Movies3/Films Not Organised` — подреди и премести: `Bond_Collection_Not_Ready` (22 филма), `Helen of Troy (2003)`, `Marvel_Backup`.
 - [ ] `Movies3/Russian Not Organized` и `Movies3/Serials Not Organized` (Stargate, Star Trek…) — подреди и премести.
 - [X] Хардуерно прекодиране и `TZ` в compose (29.10.2026, виж „Сървър“).
+
+## Документални: оставено за по-късно (16.12.2026)
+
+`Movies*/Documentary` се изпразва заглавие по заглавие към „Документални филми“, „Документални поредици“ и „Архив“.
+
+### Превод на субтитри (английски → български)
+
+- [ ] The Cuba Libre Story — 8 епизода, `.en.srt` от автора.
+- [ ] React.js: The Documentary и 20-те филма на CultRepo (колекции „Езици за програмиране“ и „Софтуерни проекти“) — `.en.srt` от автора; на Spring и Clojure са автоматични от YouTube → да се изчистят първо.
+- [ ] Core Dumped (трите поредици, 53 видеа) — `.en.srt` има само Operating Systems Theory E02; останалите: whisper → английски → български.
+- [ ] Naked Science S03E10 (Сблъсък на континенти) — английско аудио, без субтитри: whisper → превод.
+- [ ] Remnants of Everest — чака английските субтитри от Даниел.
+- [ ] La Bataille de Tchernobyl — `.bg.srt` е от whisper; руските интервюта са преведени приблизително → да се изгледа.
+
+### За преглед от Даниел
+
+- [ ] Apocalypse — проверка по списъка (https://claude.ai/artifact/3EWg6NKVwt3k1nzhAtRq2T); след нея — подреждане и изтриване на старото.
+- [ ] Naked Science — 6 файла без епизод в TMDB, още в `Movies1/Documentary/Naked Science`: Експедиция Уиски (Шакълтън), Направи ме супер човек, Пиратският флот на Бенджамин Франклин, Следващата Земя, Кълбовидната мълния на християнството (Константин, кратерът в Абруцо), Танковете - герои на бойното поле.
+- [ ] След тях да се изтрие `Movies1/Documentary/Naked Science` с останалото: AVI копието на „Как да убиеш планета“ (MKV е S05E17) и двете части на „Сблъсък на континенти“ (слети в S03E10).
+- [ ] Naked Science и Ancient X-Files: имената са от TMDB без български превод; Ancient X-Files → „Древните досиета Х“ (заключено). За Naked Science — „Проект Земята“?
+
+### Още неподредени
+
+- [ ] `Movies1/Documentary/Workouts` → „Архив“.
+- [ ] `Movies2/Documentary`: The Corporation; Еверест - радост и мъка (1985, без IMDb/TMDB — като филм със заключено NFO); Bulgaria - USA 94 → „Архив“.
+- [ ] Уроците по шах от `4K Video Downloader+` → „Архив“.
+- [ ] Изтеглените в `4K Video Downloader+` (The Cuba Libre Story, React, KDE, Documentaries for Developers, Core Dumped) са копирани на NAS-а — оригиналите още не са изтрити.

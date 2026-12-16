@@ -39,7 +39,7 @@ disabled = ["RefreshPeople", "TmdbRefreshUpcomingEpisodes"]
 # Which libraries each user sees ("all": every one, as an administrator); users are made by hand
 [users]
 adult = ["Порно - сцени", "Еротика", "Порно"]
-home = ["Collections", "Документални (стари)", "Документални филми", "Документални поредици", "Архив", "Филми", "Филми - български", "Филми - детски", "Филми - руски", "Сериали", "Сериали - български", "Сериали - детски", "Сериали - руски"]
+home = ["Collections", "Документални филми", "Документални поредици", "Архив", "Филми", "Филми - български", "Филми - детски", "Филми - руски", "Сериали", "Сериали - български", "Сериали - детски", "Сериали - руски"]
 root = "all"
 
 # The same in every library
@@ -188,35 +188,6 @@ ImageFetchers = ["Embedded Image Extractor", "Screen Grabber"]
 ImageFetcherOrder = ["TheMovieDb", "The Open Movie Database", "Embedded Image Extractor", "Screen Grabber"]
 ImageOptions = []
 SimilarItemProviders = ["Local Genre/Tag"]
-SimilarItemProviderOrder = []
-
-# Emptied into the three libraries below, title by title (PLAN_jellyfin_library.md), then removed by hand; renamed
-# from „Документални филми“ by hand too (setup.py doesn't rename)
-[[library]]
-name = "Документални (стари)"
-type = "homevideos"
-paths = ["/movies1/Documentary"]
-[library.options]
-EnableAutomaticSeriesGrouping = false
-EnableInternetProviders = false
-EnableLUFSScan = true
-EnablePhotos = true
-EnableRealtimeMonitor = true
-LocalMetadataReaderOrder = ["Nfo"]
-MetadataCountryCode = ""
-MetadataSavers = []
-PreferredMetadataLanguage = ""
-SaveLocalMetadata = false
-SkipSubtitlesIfAudioTrackMatches = false
-SubtitleDownloadLanguages = []
-[[library.options.TypeOptions]]
-Type = "Video"
-MetadataFetchers = []
-MetadataFetcherOrder = []
-ImageFetchers = ["Embedded Image Extractor", "Screen Grabber"]
-ImageFetcherOrder = ["Embedded Image Extractor", "Screen Grabber"]
-ImageOptions = []
-SimilarItemProviders = []
 SimilarItemProviderOrder = []
 
 [[library]]

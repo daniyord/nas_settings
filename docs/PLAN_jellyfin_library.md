@@ -18,7 +18,7 @@ Jellyfin (`/shared/nas_settings/docker`, `http://192.168.0.148:8096`) чете �
 | `Movies*/Films_Documentary`                                              | Документални филми                                        | movies              |
 | `Movies*/Serials_Documentary`                                            | Документални поредици                                     | tvshows             |
 | `Movies*/Archive`                                                        | Архив (мачове, уроци… без IMDb/TMDB)                      | homevideos          |
-| `Movies*/Documentary`                                                    | Документални (стари) — изпразва се                        | homevideos          |
+| `Movies*/Documentary`                                                    | Документални (стари) — изпразнена и махната (17.12.2026)  | homevideos          |
 | `Movies*/Serials`, `Serials_Kids`, `Serials_BG`, `Serials_Russian` | Сериали / детски / български / руски            | tvshows             |
 | `MoviesAdult/Erotic`                                                     | Еротика                                                             | movies              |
 | `MoviesAdult*/Porn`, `PornScenes`                                      | Порно / Порно - сцени (само за `adult` и `root`) | movies / homevideos |
@@ -197,14 +197,14 @@ Serials_Kids/
 
 ### За преглед от Даниел
 
-- [ ] Apocalypse — проверка по списъка (https://claude.ai/artifact/3EWg6NKVwt3k1nzhAtRq2T); след нея — подреждане и изтриване на старото.
-- [ ] Naked Science — 6 файла без епизод в TMDB, още в `Movies1/Documentary/Naked Science`: Експедиция Уиски (Шакълтън), Направи ме супер човек, Пиратският флот на Бенджамин Франклин, Следващата Земя, Кълбовидната мълния на християнството (Константин, кратерът в Абруцо), Танковете - герои на бойното поле.
-- [ ] След тях да се изтрие `Movies1/Documentary/Naked Science` с останалото: AVI копието на „Как да убиеш планета“ (MKV е S05E17) и двете части на „Сблъсък на континенти“ (слети в S03E10).
+- [X] Apocalypse — проверено от Даниел (17.12.2026); трите поредици са в `Movies3/Serials_Documentary` с български заглавия; старото (`Movies1/Documentary/Apocalypse - WorldWars`, `Movies3/Archive/Тест синхрон`) е изтрито.
+- [X] Naked Science — 6-те файла без епизод в TMDB (17.12.2026, по Уикипедия и IMDb): S03E26 Triumph of the Tank, S08E12 Fireball of Christ, S08E14 Make Me Superhuman, S08E18 Expedition Whisky (номерата са свободните в схемата на TMDB; заключени NFO); „Пиратският флот на Бенджамин Франклин“ (tt1873537) и „Следващата Земя“ (Finding the Next Earth, tmdbid-244160) са филми в „Документални филми“. `Movies1/Documentary` е празна.
+- [X] Останалото в `Movies1/Documentary/Naked Science` е изтрито (17.12.2026): AVI копието на „Как да убиеш планета“, двете части на „Сблъсък на континенти“ и NFO-тата на преместените епизоди; в папката са само шестте файла по-горе.
 - [ ] Naked Science и Ancient X-Files: имената са от TMDB без български превод; Ancient X-Files → „Древните досиета Х“ (заключено). За Naked Science — „Проект Земята“?
 
 ### Още неподредени
 
-- [ ] `Movies1/Documentary/Workouts` → „Архив“.
-- [ ] `Movies2/Documentary`: The Corporation; Еверест - радост и мъка (1985, без IMDb/TMDB — като филм със заключено NFO); Bulgaria - USA 94 → „Архив“.
-- [ ] Уроците по шах от `4K Video Downloader+` → „Архив“.
+- [X] `Movies1/Documentary/Workouts` → „Архив/Тренировки/Кратки тренировки“ (17.12.2026; `SpartacusWorkouts` е изтрита от Даниел).
+- [X] `Movies2/Documentary` (16.12.2026): „Корпорацията“ (двете части слети) и „Еверест - радост и мъка“ → „Документални филми“; Bulgaria - USA 94 → „Архив/Световно първенство САЩ 1994“; `/movies2/Documentary` е махната от „Документални (стари)“.
+- [X] Уроците по шах от `4K Video Downloader+` → „Архив/Шах“ (16.12.2026).
 - [ ] Изтеглените в `4K Video Downloader+` (The Cuba Libre Story, React, KDE, Documentaries for Developers, Core Dumped) са копирани на NAS-а — оригиналите още не са изтрити.

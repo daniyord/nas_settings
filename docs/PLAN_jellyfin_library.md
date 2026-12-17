@@ -188,8 +188,8 @@ Serials_Kids/
 
 ### Превод на субтитри (английски → български)
 
-- [ ] The Cuba Libre Story — 8 епизода, `.en.srt` от автора.
-- [ ] React.js: The Documentary и 20-те филма на CultRepo (колекции „Езици за програмиране“ и „Софтуерни проекти“) — `.en.srt` от автора; на Spring и Clojure са автоматични от YouTube → да се изчистят първо.
+- [X] The Cuba Libre Story — 8 епизода, `.bg.srt` качени (17.12.2026).
+- [X] React.js: The Documentary и 20-те филма на CultRepo — `.bg.srt` качени (17.12.2026); Spring и Clojure са от автоматичните субтитри на YouTube, сглобени и наново синхронизирани.
 - [ ] Core Dumped (трите поредици, 53 видеа) — `.en.srt` има само Operating Systems Theory E02; останалите: whisper → английски → български.
 - [ ] Naked Science S03E10 (Сблъсък на континенти) — английско аудио, без субтитри: whisper → превод.
 - [ ] Remnants of Everest — чака английските субтитри от Даниел.

@@ -190,7 +190,7 @@ Serials_Kids/
 
 - [X] The Cuba Libre Story — 8 епизода, `.bg.srt` качени (17.12.2026).
 - [X] React.js: The Documentary и 20-те филма на CultRepo — `.bg.srt` качени (17.12.2026); Spring и Clojure са от автоматичните субтитри на YouTube, сглобени и наново синхронизирани.
-- [ ] Core Dumped (трите поредици, 53 видеа) — `.en.srt` има само Operating Systems Theory E02; останалите: whisper → английски → български.
+- [ ] Core Dumped (трите поредици, 53 видеа): whisper (whisper.cpp, large-v3-turbo, на Mac-а) → `.en.srt` → `.bg.srt`; синхронът проверен с ffsubsync. Готови Operating Systems Theory (11) и Computer Architecture from Scratch (6) (17.12.2026); остава основната „Core Dumped“ (36). Whisper понякога повтаря едно изречение много пъти (OST E09, 42:33) — такъв участък се разпознава наново отделно.
 - [ ] Naked Science S03E10 (Сблъсък на континенти) — английско аудио, без субтитри: whisper → превод.
 - [ ] Remnants of Everest — чака английските субтитри от Даниел.
 - [ ] La Bataille de Tchernobyl — `.bg.srt` е от whisper; руските интервюта са преведени приблизително → да се изгледа.

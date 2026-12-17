@@ -20,6 +20,8 @@ EnableExtraThumbsDuplication = false
 UICulture = "bg-BG"
 PreferredMetadataLanguage = "bg"
 MetadataCountryCode = "BG"
+# A movie that is in a collection shows only as the collection's tile in the movie libraries (for every user)
+EnableGroupingMoviesIntoCollections = true
 
 # Server-wide fetchers per item type (GET /System/Configuration, MetadataOptions); people's are reached only here.
 # People get only the photo our NFOs point to (PEOPLE_DIR of media-ingest), not TMDB's.

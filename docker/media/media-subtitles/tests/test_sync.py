@@ -52,3 +52,37 @@ def test_align_trusts_auditok_only_when_webrtc_hears_nothing(monkeypatch, tmp_pa
     found = {"webrtc": webrtc, "auditok": auditok}
     monkeypatch.setattr(sync, "run_check", lambda video, subtitle, out, vad: (found[vad], "no speech"))
     assert sync.align("v.mkv", "s.srt", str(tmp_path / "s.srt"))[0] == state
+
+
+@pytest.mark.parametrize(
+    ("tracks", "expected"),
+    [
+        # The voice-over of the first track is late; the subtitle follows the original in the second
+        ([(0.0, 0.19), (-2.88, 0.30)], (-2.88, 1)),
+        ([(0.1, 0.35), (12.0, 0.05)], (0.1, 1)),
+        ([None, (1.5, 0.2)], (1.5, 1)),
+        ([(1.5, 0.2)], (1.5, 1)),
+        ([None, None], None),
+    ],
+)
+def test_run_check_takes_the_track_the_subtitle_follows_best(monkeypatch, tmp_path, tracks, expected):
+    def check_track(video, subtitle, out, vad, track):
+        if not tracks[track]:
+            return None, f"no speech in {track}"
+        offset, correlation = tracks[track]
+        with open(out, "w") as f:
+            f.write(str(offset))
+        return {"offset_seconds": offset, "framerate_scale_factor": 1, "correlation": correlation}, None
+
+    monkeypatch.setattr(sync, "audio_tracks", lambda video: len(tracks))
+    monkeypatch.setattr(sync, "check_track", check_track)
+    out = tmp_path / "s.srt"
+    found, error = sync.run_check("v.mkv", "s.srt", str(out), "webrtc")
+    assert found == expected
+    if expected:
+        # Only the chosen track's aligned copy is left
+        assert [p.name for p in tmp_path.iterdir()] == ["s.srt"]
+        assert out.read_text() == str(expected[0])
+    else:
+        assert error == "no speech in 0"
+        assert not list(tmp_path.iterdir())

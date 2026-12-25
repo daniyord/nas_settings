@@ -165,13 +165,27 @@ def auto_fix():
     return bool(rows)
 
 
-def run_check(video, subtitle, out, vad):
-    """ffsubsync's (offset, scale) with the given voice detector, or (None, why it found none)."""
+def audio_tracks(video):
+    """How many sound tracks a video has; 1 when ffprobe can't tell, so the check itself says what is wrong."""
+    try:
+        out = subprocess.run(
+            ["ffprobe", "-v", "error", "-select_streams", "a", "-show_entries", "stream=index", "-of", "json", video],
+            capture_output=True,
+            text=True,
+            timeout=120,
+        ).stdout
+        return len(json.loads(out or "{}").get("streams", [])) or 1
+    except (subprocess.TimeoutExpired, ValueError):
+        return 1
+
+
+def check_track(video, subtitle, out, vad, track):
+    """ffsubsync's result against one sound track (from 0), or (None, why it found none)."""
     checker = os.path.join(os.path.dirname(os.path.abspath(__file__)), "sync_check.py")
     try:
         # Its own process at the lowest priority, so a check never holds up playback or transcoding
         proc = subprocess.run(
-            ["nice", "-n", "19", sys.executable, checker, video, subtitle, out, vad],
+            ["nice", "-n", "19", sys.executable, checker, video, subtitle, out, vad, str(track)],
             capture_output=True,
             text=True,
             timeout=SYNC_TIMEOUT,
@@ -185,7 +199,34 @@ def run_check(video, subtitle, out, vad):
     result = json.loads(line[len("RESULT ") :])
     if not result["sync_was_successful"]:
         return None, "ffsubsync не намери съвпадение с говора"
-    return (result["offset_seconds"], result["framerate_scale_factor"]), None
+    return result, None
+
+
+def run_check(video, subtitle, out, vad):
+    """ffsubsync's (offset, scale) with the given voice detector, or (None, why it found none).
+
+    Every sound track is tried and the one the subtitle follows best decides: a voice-over speaks seconds after the
+    original lines, so a subtitle aligned to it is late (Alive 1993)."""
+    tracks = audio_tracks(video)
+    base, ext = os.path.splitext(out)
+    best, first_error = None, None
+    for track in range(tracks):
+        # ffsubsync writes the format the extension names
+        track_out = f"{base}.a{track}{ext}"
+        try:
+            result, error = check_track(video, subtitle, track_out, vad, track)
+            first_error = first_error or error
+            if result and (best is None or result["correlation"] > best["correlation"]):
+                best = {**result, "track": track}
+                os.replace(track_out, out)
+        finally:
+            if os.path.exists(track_out):
+                os.remove(track_out)
+    if not best:
+        return None, first_error
+    if best["track"]:
+        log(f"{os.path.basename(subtitle)}: follows sound track {best['track'] + 1} of {tracks} best ({vad})")
+    return (best["offset_seconds"], best["framerate_scale_factor"]), None
 
 
 def in_sync(offset, scale):
